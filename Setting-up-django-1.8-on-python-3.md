@@ -50,7 +50,7 @@ workon py3
 # And any package installed in system will not be visible in the virtual environment by default (Though you can change that if you wish). Also notice ~/.venv/py3 directory. This contains all the python3 related data.
 ```
 
-* Now you have python3 set-up. We need to install django now.
+* We have python3 set-up. Install django:
 ```
 pip install django  # Note: Never run this as sudo if you're on virtual environment. For system installation a sudo is required. Hopefully django-1.8 will be installed.
 
@@ -58,4 +58,4 @@ pip install django  # Note: Never run this as sudo if you're on virtual environm
 pip freeze | grep -i django # it is a good idea to put alias grep="grep -i" in ~/.bash_profile or ~/.bashrc
 ```
 
-* Now follow the django [documentation](https://docs.djangoproject.com/en/1.8/intro/tutorial01/).
+* From here on follow the django [documentation](https://docs.djangoproject.com/en/1.8/intro/tutorial01/).
