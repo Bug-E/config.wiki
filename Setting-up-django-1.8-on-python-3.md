@@ -2,7 +2,48 @@ This is a guide for people starting with python and django. Even if you're new i
 
 _NOTE: The guide is mainly for Ubuntu/Mac users. Although you can find your way for other linux versions. (May God help windows developers)_
 
-* You already have python 2.7(python --version). If not just do a system upgrade.
+* You already have python 2.7(python --version). If not just do a system upgrade(apt-get upgrade).
 * You already have pip(pip --version) the python package installer. Comes with python2.7 or later.
 * [Install python3](https://www.python.org/downloads/).
-* 
+* Verify the installation
+```
+python3 --version
+```
+* Now you have two choices
+** Make python3 your default python version
+```
+python --version # 2.*
+which python # In my case /usr/local/bin/python
+cd /usr/local/bin
+sudo rm python
+which python3 # /usr/local/bin/python3
+sudo ln -s /usr/local/bin/python python
+python --version # 3.*
+```
+** Create a virtualenv for python3 and let your default python version have python2
+```
+pip install virtualenv
+pip install virtualenvwrapper
+mkdir -p ~/.vnvs
+# adds the virtualenvwrapper init script to load automatically
+cat >> ~/.bash_profile # (~/.bashrc on ubuntu, .bash_profile on mac)
+
+source /usr/local/bin/virtualenvwrapper.sh
+export WORKON_HOME=~/.vnvs
+^C   # <ctrl> c to end input
+
+# Open another terminal or run following to load the changes for the first time
+source ~/.bash_profile # ~/.bashrc on ubuntu
+
+# Create a virtualenv with python3
+mkvirtualenv -p python3 py3
+# You have successfully created a separate python environment with python3
+# Notice that your terminal now has (py3) prefix. That means py3 is in effect.
+# You can disable it with running `diactivate`.
+python --version # 3.*
+deactivate
+python --version # 2.7.*
+workon py3
+# Any package you install via pip install (!!without sudo!!) while in this mode will be a local package.
+# And any package installed in system will not be visible in the virtual environment by default (Though you can change that if you wish). Also notice ~/.venv/py3 directory. This contains all the python3 related data.
+```
