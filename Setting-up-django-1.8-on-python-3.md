@@ -10,7 +10,7 @@ _NOTE: The guide is mainly for Ubuntu/Mac users. Although you can find your way 
 python3 --version
 ```
 * Now you have two choices
-# Make python3 your default python version
+#1.  Make python3 your default python version
 ```
 python --version # 2.*
 which python # In my case /usr/local/bin/python
@@ -20,7 +20,7 @@ which python3 # /usr/local/bin/python3
 sudo ln -s /usr/local/bin/python python
 python --version # 3.*
 ```
-## Create a virtualenv for python3 and let your default python version have python2
+#2. Create a virtualenv for python3 and let your default python version have python2
 ```
 pip install virtualenv
 pip install virtualenvwrapper
