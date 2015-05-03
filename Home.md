@@ -1,1 +1,1 @@
-Welcome to the config wiki!
+Some useful configuration files and general purpose learnings to keep it safe.
