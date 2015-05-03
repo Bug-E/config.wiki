@@ -1,1 +1,1 @@
-Some useful configuration files and general purpose learnings to keep it safe.
+Some useful configuration files and general purpose learnings.
