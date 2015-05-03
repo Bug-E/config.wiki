@@ -11,7 +11,7 @@ python3 --version
 ```
 * Now you have two choices
 
-## 1.  Make python3 your default python version
+## 1.  Making python3 your default python version
 ```
 python --version # 2.*
 which python # In my case /usr/local/bin/python
@@ -22,7 +22,7 @@ sudo ln -s /usr/local/bin/python python
 python --version # 3.*
 ```
 
-## 2. Create a virtualenv for python3 and let your default python version have python2
+## 2. [Recommended] Create a virtualenv for python3 and let your default python version have python2
 ```
 pip install virtualenv
 pip install virtualenvwrapper
@@ -49,3 +49,13 @@ workon py3
 # Any package you install via pip install (!!without sudo!!) while in this mode will be a local package.
 # And any package installed in system will not be visible in the virtual environment by default (Though you can change that if you wish). Also notice ~/.venv/py3 directory. This contains all the python3 related data.
 ```
+
+* Now you have python3 set-up. We need to install django now.
+```
+pip install django  # Note: Never run this as sudo if you're on virtual environment. For system installation a sudo is required. Hopefully django-1.8 will be installed.
+
+# We can easily verify the installation of python packages
+pip freeze | grep -i django # it is a good idea to put alias grep="grep -i" in ~/.bash_profile or ~/.bashrc
+```
+
+* Now follow the django [documentation](https://docs.djangoproject.com/en/1.8/intro/tutorial01/).
