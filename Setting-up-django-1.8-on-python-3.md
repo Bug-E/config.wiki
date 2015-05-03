@@ -22,7 +22,7 @@ sudo ln -s /usr/local/bin/python python
 python --version # 3.*
 ```
 
-## 2. [Recommended] Create a virtualenv for python3 and let your default python version have python2
+## 2. [Recommended] Create a virtualenv for python3
 ```
 pip install virtualenv
 pip install virtualenvwrapper
